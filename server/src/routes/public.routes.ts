@@ -4,7 +4,7 @@ import type { RequestHandler } from 'express';
 import { validate } from '../middleware/validate.js';
 import * as publicController from '../controllers/public.controller.js';
 import * as contactController from '../controllers/contact.controller.js';
-import { registerRestaurantSchema } from '../validators/registration.schema.js';
+import { registerRestaurantSchema, resendSignupOtpSchema, verifySignupOtpSchema } from '../validators/registration.schema.js';
 import { submitContactMessageSchema } from '../validators/contact.schema.js';
 
 const router = Router();
@@ -19,6 +19,26 @@ const rateLimitHandler: RequestHandler = (_req, res) => {
 const registrationLimiter = rateLimit({
   windowMs: 60 * 60 * 1000,
   limit: 10,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  handler: rateLimitHandler,
+});
+
+// Resending costs a real email, so it gets a tighter window than the first
+// request; the per-address cooldown is enforced on top of this.
+const otpResendLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  handler: rateLimitHandler,
+});
+
+// Verification attempts are bounded twice: this IP-level limit, plus the
+// per-code attempt counter inside the service.
+const otpVerifyLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 15,
   standardHeaders: 'draft-7',
   legacyHeaders: false,
   handler: rateLimitHandler,
@@ -39,10 +59,24 @@ const contactLimiter = rateLimit({
 router.get('/plans', publicController.listPlans);
 
 router.post(
-  '/register',
+  '/register/otp',
   registrationLimiter,
   validate({ body: registerRestaurantSchema }),
-  publicController.registerRestaurant,
+  publicController.requestSignupOtp,
+);
+
+router.post(
+  '/register/verify',
+  otpVerifyLimiter,
+  validate({ body: verifySignupOtpSchema }),
+  publicController.verifySignupOtp,
+);
+
+router.post(
+  '/register/resend',
+  otpResendLimiter,
+  validate({ body: resendSignupOtpSchema }),
+  publicController.resendSignupOtp,
 );
 
 router.post(

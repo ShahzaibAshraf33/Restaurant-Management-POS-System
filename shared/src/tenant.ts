@@ -96,6 +96,29 @@ export interface RegisterRestaurantInput {
   currency?: string;
 }
 
+/**
+ * Result of asking the server to email a sign-up verification code. Carries
+ * no secrets — the code itself only ever travels by email.
+ */
+export interface SignupOtpDispatch {
+  email: string;
+  /** How long the code stays valid (seconds). */
+  expiresInSeconds: number;
+  /** Minimum gap before another code can be requested (seconds). */
+  resendAfterSeconds: number;
+}
+
+/** Step 2 of sign-up: confirm the emailed code to create the account. */
+export interface VerifySignupOtpInput {
+  email: string;
+  code: string;
+}
+
+/** Ask for a fresh code for a pending sign-up (rate limited + cooldown). */
+export interface ResendSignupOtpInput {
+  email: string;
+}
+
 export interface RegisterRestaurantResponse {
   user: AuthUser;
   restaurant: {

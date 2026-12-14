@@ -20,6 +20,11 @@ const envSchema = z.object({
   SMTP_USER: z.string().optional(),
   SMTP_PASS: z.string().optional(),
   MAIL_FROM: z.string().default('no-reply@restaurant.local'),
+  // Gmail SMTP fallback: when SMTP_HOST is unset, the mailer sends through
+  // smtp.gmail.com with these instead (use a Gmail App Password, never the
+  // account password).
+  GMAIL_USER: z.string().optional(),
+  GMAIL_APP_PASSWORD: z.string().optional(),
 });
 
 const parsed = envSchema.safeParse(process.env);

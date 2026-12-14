@@ -5,18 +5,20 @@ import { APP_NAME, APP_VERSION } from '@/constants/routes';
 /**
  * Centered branded shell for the standalone auth pages (login, forgot/reset
  * password), which render outside the main application layout.
+ *
+ * Content is centered and fits a normal desktop viewport without scrolling;
+ * `overflow-y-auto` is a fallback so short viewports (or an open mobile
+ * keyboard) scroll instead of clipping the form.
  */
 export function AuthShell({ children }: { children: ReactNode }) {
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-slate-100 via-slate-50 to-brand-50 px-4 py-10">
-      <div
-        className="pointer-events-none absolute -top-32 -right-24 h-96 w-96 rounded-full bg-brand-400/15 blur-3xl"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-brand-500/10 blur-3xl"
-        aria-hidden="true"
-      />
+    <div className="relative flex min-h-screen items-center justify-center overflow-x-hidden overflow-y-auto bg-gradient-to-br from-slate-100 via-slate-50 to-brand-50 px-4 py-10">
+      {/* Decorations live in a clipped layer so they never extend the shell's
+          scrollable area — the form itself is the only thing that can scroll. */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute -top-32 -right-24 h-96 w-96 rounded-full bg-brand-400/15 blur-3xl" />
+        <div className="absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-brand-500/10 blur-3xl" />
+      </div>
       <div className="relative w-full max-w-md animate-slide-in-up">
         <div className="mb-6 flex flex-col items-center gap-3 text-center">
           <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-brand-glow">

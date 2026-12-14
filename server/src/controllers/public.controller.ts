@@ -1,21 +1,35 @@
 import type { Request, Response } from 'express';
-import type { RegisterRestaurantInput } from '@restaurant/shared';
+import type { RegisterRestaurantInput, VerifySignupOtpInput } from '@restaurant/shared';
 import { SUBSCRIPTION_PLAN_CATALOG } from '@restaurant/shared';
 import { signAccessToken } from '../utils/jwt.js';
 import * as authService from '../services/auth.service.js';
-import * as registrationService from '../services/registration.service.js';
+import * as signupOtpService from '../services/signup-otp.service.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { setAuthCookies } from '../utils/cookies.js';
 
 /**
- * Public sign-up: creates a restaurant and its owner account.
- *
- * The account is signed in immediately so the new owner lands inside the
- * workspace instead of having to sign in again.
+ * Public sign-up, step 1: validate the details, confirm the email is unused
+ * and send a 6-digit OTP. No account exists yet — registration details are
+ * staged (password already hashed) until the code is confirmed.
  */
-export const registerRestaurant = asyncHandler(async (req: Request, res: Response) => {
+export const requestSignupOtp = asyncHandler(async (req: Request, res: Response) => {
   const body = req.validatedBody as RegisterRestaurantInput;
-  const result = await registrationService.registerRestaurant(body);
+  const data = await signupOtpService.requestSignupOtp(body);
+  res.status(202).json({
+    success: true,
+    data,
+    message: `We sent a 6-digit code to ${data.email}. It expires in 5 minutes.`,
+  });
+});
+
+/**
+ * Public sign-up, step 2: confirm the OTP, then create the restaurant and its
+ * owner and sign the new owner in — the same session bootstrap the previous
+ * one-shot registration used.
+ */
+export const verifySignupOtp = asyncHandler(async (req: Request, res: Response) => {
+  const body = req.validatedBody as VerifySignupOtpInput;
+  const result = await signupOtpService.verifySignupOtp(body);
 
   const { sessionId, refreshToken } = await authService.startSession(
     result.user.id,
@@ -35,6 +49,20 @@ export const registerRestaurant = asyncHandler(async (req: Request, res: Respons
     success: true,
     data: result,
     message: 'Your restaurant workspace is ready.',
+  });
+});
+
+/**
+ * Public sign-up: request a fresh OTP for a pending registration (rate
+ * limited, with a per-address cooldown).
+ */
+export const resendSignupOtp = asyncHandler(async (req: Request, res: Response) => {
+  const body = req.validatedBody as { email: string };
+  const data = await signupOtpService.resendSignupOtp(body.email);
+  res.status(202).json({
+    success: true,
+    data,
+    message: `We sent a new code to ${data.email}. It expires in 5 minutes.`,
   });
 });
 

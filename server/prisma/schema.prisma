@@ -36,6 +36,8 @@ model Restaurant {
   customers        Customer[]
   categories       MenuCategory[]
   menuItems        MenuItem[]
+  menuVariations   MenuItemVariation[]
+  addOns           AddOn[]
   orders           Order[]
   orderItems       OrderItem[]
   payments         Payment[]
@@ -163,6 +165,35 @@ model PasswordResetToken {
   @@index([expiresAt])
 }
 
+/// A restaurant sign-up that is waiting for its owner to prove they control
+/// the email address. Registration details are staged here — with the
+/// password already bcrypt-hashed — so no `User` and no `Restaurant` row
+/// exists until the OTP is confirmed. At most one pending signup per email.
+model SignupVerification {
+  id             String    @id @default(cuid())
+  /// Normalized (lower-cased) email address being verified.
+  email          String    @unique
+  /// HMAC-SHA256 of the 6-digit code keyed with JWT_SECRET. Never plaintext.
+  codeHash       String
+  restaurantName String
+  ownerName      String
+  phone          String?
+  address        String?
+  currency       String    @default("USD")
+  /// bcrypt hash produced before the code is sent; plaintext is never stored.
+  passwordHash   String
+  /// Failed verification attempts against the current code.
+  attempts       Int       @default(0)
+  expiresAt      DateTime
+  lastSentAt     DateTime  @default(now())
+  /// Set once the code has been used (or invalidated) — it is single-use.
+  consumedAt     DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([expiresAt])
+}
+
 model TableSection {
   id           String            @id @default(cuid())
   restaurantId String
@@ -274,6 +305,7 @@ model MenuItemVariation {
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
   menuItem        MenuItem @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+  restaurant      Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
 
   @@index([restaurantId])
   @@index([menuItemId])
@@ -289,6 +321,7 @@ model AddOn {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
   menuItem     MenuItem @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
 
   @@index([restaurantId])
   @@index([menuItemId])

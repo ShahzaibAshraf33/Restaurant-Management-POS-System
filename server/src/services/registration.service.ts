@@ -7,14 +7,36 @@ import { slugify } from '../utils/slug.js';
 import { toAuthUser, userAuthSelect } from './user.mapper.js';
 
 /**
+ * Everything needed to create a venue plus its owner, with the password
+ * already hashed. The OTP sign-up flow stages this data before any account
+ * exists, so it works with a pre-computed hash instead of plaintext.
+ */
+export interface CreateRestaurantOwnerInput {
+  restaurantName: string;
+  ownerName: string;
+  email: string;
+  phone?: string | null;
+  address?: string | null;
+  currency?: string;
+  passwordHash: string;
+}
+
+export async function registerRestaurant(
+  input: RegisterRestaurantInput,
+): Promise<RegisterRestaurantResponse> {
+  const passwordHash = await hashPassword(input.password);
+  return createRestaurantWithOwner({ ...input, passwordHash });
+}
+
+/**
  * Create a restaurant together with its owner account.
  *
  * Onboarding is a single, atomic unit: either the venue, its configuration
  * and its owner all exist, or nothing does. The new account is the restaurant
  * owner (`ADMIN`) and receives the full restaurant permission set.
  */
-export async function registerRestaurant(
-  input: RegisterRestaurantInput,
+export async function createRestaurantWithOwner(
+  input: CreateRestaurantOwnerInput,
 ): Promise<RegisterRestaurantResponse> {
   const existing = await prisma.user.findUnique({
     where: { email: input.email },
@@ -25,8 +47,6 @@ export async function registerRestaurant(
   }
 
   const slug = await uniqueSlug(input.restaurantName);
-
-  const passwordHash = await hashPassword(input.password);
 
   // The restaurant row is created outside a tenant scope (no tenant exists
   // yet); everything that belongs to the new venue runs inside its scope.
@@ -60,7 +80,7 @@ export async function registerRestaurant(
             email: input.email,
             phone: input.phone ?? null,
             role: 'ADMIN',
-            password: passwordHash,
+            password: input.passwordHash,
             restaurantId: restaurant.id,
             mustChangePassword: false,
           },

@@ -11,7 +11,7 @@ export const registerRestaurantSchema = z
     restaurantName: nameSchema.min(2, 'Restaurant name must be at least 2 characters'),
     ownerName: nameSchema,
     email: emailSchema,
-    phone: optionalPhoneSchema,
+    phone: optionalPhoneSchema.nullable(),
     password: passwordSchema,
     confirmPassword: z.string(),
     address: z
@@ -19,7 +19,8 @@ export const registerRestaurantSchema = z
       .trim()
       .max(255, 'Address must be at most 255 characters')
       .transform((value) => (value === '' ? null : value))
-      .optional(),
+      .optional()
+      .nullable(),
     currency: z
       .string()
       .trim()
@@ -33,3 +34,19 @@ export const registerRestaurantSchema = z
   });
 
 export type RegisterRestaurantBody = z.infer<typeof registerRestaurantSchema>;
+
+/**
+ * Step 2 of sign-up: the emailed code.
+ */
+export const verifySignupOtpSchema = z.object({
+  email: emailSchema,
+  code: z
+    .string()
+    .trim()
+    .regex(/^\d{6}$/, 'Enter the 6-digit code from your email'),
+});
+
+/** Ask for a fresh code for a pending sign-up. */
+export const resendSignupOtpSchema = z.object({
+  email: emailSchema,
+});
