@@ -3,7 +3,9 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
-import { AuthShell } from '@/components/auth/AuthShell';
+import { Eye, EyeOff, Lock, Mail } from 'lucide-react';
+import { LoginShell } from '@/components/auth/LoginShell';
+import { LoginIllustration } from '@/components/auth/LoginIllustration';
 import { FormField } from '@/components/ui/FormField';
 import { Spinner } from '@/components/ui/Spinner';
 import { useGetMeQuery } from '@/store/api/authApi';
@@ -199,6 +201,8 @@ export function RegisterPage() {
   const [codeError, setCodeError] = useState<string | null>(null);
   const [resendError, setResendError] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   /**
    * True whenever the visible form no longer matches the details staged for
    * the emailed code (an edit after dispatch, or a restored session). Going
@@ -367,10 +371,10 @@ export function RegisterPage() {
   }
 
   return (
-    <AuthShell>
+    <LoginShell illustration={<LoginIllustration className="h-full w-full max-w-[460px]" />}>
       <StepProgress step={step} />
-      <h1 className="text-lg font-semibold text-slate-900">{meta.title}</h1>
-      <p className="mt-1 text-sm text-slate-500">
+      <h1 className="text-2xl font-bold tracking-tight text-slate-900">{meta.title}</h1>
+      <p className="mt-1.5 text-sm text-slate-500">
         {step === 4 && pending ? (
           <>
             We sent a 6-digit code to{' '}
@@ -382,7 +386,7 @@ export function RegisterPage() {
         )}
       </p>
 
-      <form className="mt-4 space-y-3" onSubmit={onSubmit} noValidate>
+      <form className="mt-6 space-y-4" onSubmit={onSubmit} noValidate>
         {step === 1 && (
           <>
             <FormField
@@ -393,7 +397,7 @@ export function RegisterPage() {
             >
               <input
                 id="restaurantName"
-                className="input"
+                className="input py-2.5"
                 autoComplete="organization"
                 placeholder="Bella Vista"
                 {...register('restaurantName')}
@@ -402,7 +406,7 @@ export function RegisterPage() {
             <FormField label="Address" htmlFor="address" error={errors.address?.message}>
               <input
                 id="address"
-                className="input"
+                className="input py-2.5"
                 autoComplete="street-address"
                 placeholder="12 Market Street"
                 {...register('address')}
@@ -417,7 +421,7 @@ export function RegisterPage() {
             >
               <input
                 id="currency"
-                className="input"
+                className="input py-2.5"
                 autoComplete="off"
                 {...register('currency')}
               />
@@ -435,7 +439,7 @@ export function RegisterPage() {
             >
               <input
                 id="ownerName"
-                className="input"
+                className="input py-2.5"
                 autoComplete="name"
                 placeholder="Alex Morgan"
                 {...register('ownerName')}
@@ -447,17 +451,28 @@ export function RegisterPage() {
               error={errors.email?.message}
               required
             >
-              <input
-                id="email"
-                type="email"
-                className="input"
-                autoComplete="email"
-                placeholder="you@restaurant.com"
-                {...register('email')}
-              />
+              <div className="relative">
+                <Mail
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                  aria-hidden="true"
+                />
+                <input
+                  id="email"
+                  type="email"
+                  className="input py-2.5 pl-10"
+                  autoComplete="email"
+                  placeholder="you@restaurant.com"
+                  {...register('email')}
+                />
+              </div>
             </FormField>
             <FormField label="Phone" htmlFor="phone" error={errors.phone?.message}>
-              <input id="phone" className="input" autoComplete="tel" {...register('phone')} />
+              <input
+                id="phone"
+                className="input py-2.5"
+                autoComplete="tel"
+                {...register('phone')}
+              />
             </FormField>
           </>
         )}
@@ -471,13 +486,31 @@ export function RegisterPage() {
               hint="At least 8 characters with a letter and a number."
               required
             >
-              <input
-                id="password"
-                type="password"
-                className="input"
-                autoComplete="new-password"
-                {...register('password')}
-              />
+              <div className="relative">
+                <Lock
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                  aria-hidden="true"
+                />
+                <input
+                  id="password"
+                  type={showPassword ? 'text' : 'password'}
+                  className="input py-2.5 pl-10 pr-10"
+                  autoComplete="new-password"
+                  {...register('password')}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((visible) => !visible)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
+                >
+                  {showPassword ? (
+                    <EyeOff className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <Eye className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </button>
+              </div>
             </FormField>
             <FormField
               label="Repeat password"
@@ -485,13 +518,31 @@ export function RegisterPage() {
               error={errors.confirmPassword?.message}
               required
             >
-              <input
-                id="confirmPassword"
-                type="password"
-                className="input"
-                autoComplete="new-password"
-                {...register('confirmPassword')}
-              />
+              <div className="relative">
+                <Lock
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                  aria-hidden="true"
+                />
+                <input
+                  id="confirmPassword"
+                  type={showConfirmPassword ? 'text' : 'password'}
+                  className="input py-2.5 pl-10 pr-10"
+                  autoComplete="new-password"
+                  {...register('confirmPassword')}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowConfirmPassword((visible) => !visible)}
+                  aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
+                >
+                  {showConfirmPassword ? (
+                    <EyeOff className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <Eye className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </button>
+              </div>
             </FormField>
           </>
         )}
@@ -511,7 +562,7 @@ export function RegisterPage() {
             >
               <input
                 id="otp"
-                className="input text-center font-mono text-xl tracking-[0.45em]"
+                className="input py-2.5 text-center font-mono text-xl tracking-[0.45em]"
                 inputMode="numeric"
                 autoComplete="one-time-code"
                 maxLength={6}
@@ -523,7 +574,11 @@ export function RegisterPage() {
                 }}
               />
             </FormField>
-            {resendError && <p className="text-sm text-red-600">{resendError}</p>}
+            {resendError && (
+              <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
+                {resendError}
+              </p>
+            )}
             <div className="flex items-center justify-between gap-2 text-sm">
               <span className="text-slate-500">Didn&apos;t get the email?</span>
               <button
@@ -542,13 +597,17 @@ export function RegisterPage() {
           </>
         )}
 
-        {formError && <p className="text-sm text-red-600">{formError}</p>}
+        {formError && (
+          <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
+            {formError}
+          </p>
+        )}
 
         <div className="flex items-center gap-3 pt-1">
           {step > 1 ? (
             <button
               type="button"
-              className="btn-secondary flex-1"
+              className="btn-secondary flex-1 py-2.5"
               onClick={handleBack}
               disabled={busy}
             >
@@ -559,7 +618,7 @@ export function RegisterPage() {
           )}
           <button
             type="submit"
-            className="btn-primary flex-1"
+            className="btn-primary flex-1 py-2.5"
             disabled={busy || (step === 4 && code.length !== 6)}
           >
             {sendingOtp || verifyingOtp ? (
@@ -575,12 +634,12 @@ export function RegisterPage() {
         </div>
       </form>
 
-      <p className="mt-4 text-center text-sm text-slate-500">
+      <p className="mt-6 text-center text-sm text-slate-500">
         Already have an account?{' '}
         <Link to="/login" className="font-medium text-brand-600 hover:text-brand-700">
-          Sign in
+          Sign In
         </Link>
       </p>
-    </AuthShell>
+    </LoginShell>
   );
 }
