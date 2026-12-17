@@ -3,7 +3,9 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { AuthShell } from '@/components/auth/AuthShell';
+import { Eye, EyeOff, Lock, Mail } from 'lucide-react';
+import { LoginShell } from '@/components/auth/LoginShell';
+import { LoginIllustration } from '@/components/auth/LoginIllustration';
 import { FormField } from '@/components/ui/FormField';
 import { Spinner } from '@/components/ui/Spinner';
 import { useGetMeQuery, useLoginMutation } from '@/store/api/authApi';
@@ -50,6 +52,7 @@ export function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const toast = useToast();
+  const [showPassword, setShowPassword] = useState(false);
   const { data: currentUser, isLoading: meLoading, isFetching: meFetching, isUninitialized: meUninitialized } = useGetMeQuery();
   const [login, { isLoading }] = useLoginMutation();
   const [formError, setFormError] = useState<string | null>(null);
@@ -82,41 +85,78 @@ export function LoginPage() {
   }
 
   return (
-    <AuthShell>
-      <h1 className="text-lg font-semibold text-slate-900">Sign in</h1>
-      <p className="mt-1 text-sm text-slate-500">Use your staff account to continue.</p>
+    <LoginShell illustration={<LoginIllustration className="h-full w-full max-w-[460px]" />}>
+      <h1 className="text-2xl font-bold tracking-tight text-slate-900">Welcome Back</h1>
+      <p className="mt-1.5 text-sm text-slate-500">Sign in to access your restaurant workspace.</p>
       <form className="mt-6 space-y-4" onSubmit={handleSubmit(onSubmit)} noValidate>
         <FormField label="Email address" htmlFor="email" error={errors.email?.message}>
-          <input
-            id="email"
-            type="email"
-            autoComplete="email"
-            className="input"
-            placeholder="you@restaurant.com"
-            {...register('email')}
-          />
+          <div className="relative">
+            <Mail
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+              aria-hidden="true"
+            />
+            <input
+              id="email"
+              type="email"
+              autoComplete="email"
+              className="input py-2.5 pl-10"
+              placeholder="you@restaurant.com"
+              {...register('email')}
+            />
+          </div>
         </FormField>
         <FormField label="Password" htmlFor="password" error={errors.password?.message}>
-          <input
-            id="password"
-            type="password"
-            autoComplete="current-password"
-            className="input"
-            placeholder="••••••••"
-            {...register('password')}
-          />
+          <div className="relative">
+            <Lock
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+              aria-hidden="true"
+            />
+            <input
+              id="password"
+              type={showPassword ? 'text' : 'password'}
+              autoComplete="current-password"
+              className="input py-2.5 pl-10 pr-10"
+              placeholder="••••••••"
+              {...register('password')}
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((visible) => !visible)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
+            >
+              {showPassword ? (
+                <EyeOff className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Eye className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+          </div>
         </FormField>
-        {formError && <p className="text-sm text-red-600">{formError}</p>}
-        <button type="submit" className="btn-primary w-full" disabled={isLoading}>
-          {isLoading ? <Spinner className="h-4 w-4" /> : 'Sign in'}
+        <div className="flex justify-end">
+          <Link
+            to="/forgot-password"
+            className="text-sm font-medium text-brand-600 hover:text-brand-700"
+          >
+            Forgot password?
+          </Link>
+        </div>
+        {formError && (
+          <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
+            {formError}
+          </p>
+        )}
+        <button type="submit" className="btn-primary w-full py-2.5" disabled={isLoading}>
+          {isLoading ? (
+            <>
+              <Spinner className="h-4 w-4" />
+              Signing in…
+            </>
+          ) : (
+            'Sign In'
+          )}
         </button>
       </form>
-      <p className="mt-4 text-center text-sm text-slate-500">
-        Forgot your password?{' '}
-        <Link to="/forgot-password" className="font-medium text-brand-600 hover:text-brand-700">
-          Reset it
-        </Link>
-      </p>
-    </AuthShell>
+    </LoginShell>
   );
 }
