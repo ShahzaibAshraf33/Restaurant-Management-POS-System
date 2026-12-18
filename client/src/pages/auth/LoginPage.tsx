@@ -86,7 +86,7 @@ export function LoginPage() {
 
   return (
     <LoginShell illustration={<LoginIllustration className="h-full w-full max-w-[460px]" />}>
-      <h1 className="text-2xl font-bold tracking-tight text-slate-900">Welcome Back</h1>
+      <h1 className="font-display text-3xl font-bold text-brand-600">Welcome Back</h1>
       <p className="mt-1.5 text-sm text-slate-500">Sign in to access your restaurant workspace.</p>
       <form className="mt-6 space-y-4" onSubmit={handleSubmit(onSubmit)} noValidate>
         <FormField label="Email address" htmlFor="email" error={errors.email?.message}>
@@ -136,7 +136,7 @@ export function LoginPage() {
         <div className="flex justify-end">
           <Link
             to="/forgot-password"
-            className="text-sm font-medium text-brand-600 hover:text-brand-700"
+            className="text-sm font-medium text-ember-600 hover:text-ember-700"
           >
             Forgot password?
           </Link>
@@ -161,7 +161,7 @@ export function LoginPage() {
         Don&apos;t have an account?{' '}
         <Link
           to="/register"
-          className="font-medium text-brand-600 hover:text-brand-700"
+          className="font-medium text-ember-600 hover:text-ember-700"
         >
           Create your restaurant account
         </Link>

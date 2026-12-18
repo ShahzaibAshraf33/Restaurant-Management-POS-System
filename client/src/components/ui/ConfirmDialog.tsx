@@ -28,12 +28,12 @@ export function ConfirmDialog({
       aria-modal="true"
     >
       <div
-        className="absolute inset-0 animate-fade-in bg-slate-900/40 backdrop-blur-[2px]"
+        className="absolute inset-0 animate-fade-in bg-ink-950/50 backdrop-blur-[2px]"
         onClick={onCancel}
         aria-hidden="true"
       />
-      <div className="relative max-h-[85vh] w-full max-w-md animate-scale-in overflow-y-auto rounded-2xl bg-white p-4 shadow-pop sm:p-6">
-        <h3 className="text-sm font-semibold tracking-tight text-slate-900">{title}</h3>
+      <div className="relative max-h-[85vh] w-full max-w-md animate-scale-in overflow-y-auto rounded-3xl bg-white p-4 shadow-pop sm:p-6">
+        <h3 className="font-display text-lg font-bold text-brand-600">{title}</h3>
         <p className="mt-2 text-sm leading-relaxed text-slate-500">{message}</p>
         <div className="mt-5 flex justify-end gap-2">
           <button type="button" className="btn-secondary" onClick={onCancel} disabled={busy}>

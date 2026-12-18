@@ -18,6 +18,7 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Spinner } from '@/components/ui/Spinner';
 import { Badge } from '@/components/ui/Badge';
+import { PaymentMixBar } from '@/components/analytics/PaymentMixBar';
 import {
   useGetDashboardSummaryQuery,
   useGetPaymentMethodsReportQuery,
@@ -42,21 +43,21 @@ function Metric({
   icon?: ReactNode;
 }) {
   const valueTone =
-    accent === 'positive' ? 'text-brand-600' : accent === 'negative' ? 'text-red-600' : 'text-slate-900';
+    accent === 'positive' ? 'text-brand-600' : accent === 'negative' ? 'text-red-600' : 'text-brand-600';
   const iconTone =
     accent === 'negative'
       ? 'bg-red-50 text-red-600'
       : accent === 'positive'
-        ? 'bg-brand-50 text-brand-600'
-        : 'bg-slate-100 text-slate-500';
+        ? 'bg-brand-100 text-brand-600'
+        : 'bg-brand-100 text-ember-600';
   return (
-    <div className="group rounded-2xl border border-slate-200/70 bg-white p-4 shadow-card transition hover:border-slate-300/70 hover:shadow-lifted sm:p-5">
+    <div className="group rounded-3xl border border-slate-200 bg-white p-4 shadow-card transition hover:border-slate-300/70 hover:shadow-lifted sm:p-5">
       <div className="flex items-start justify-between gap-3">
-        <p className="min-h-[1.9rem] text-[11px] font-bold uppercase leading-[1.45] tracking-[0.1em] text-slate-400">
+        <p className="min-h-[1.9rem] text-[11px] font-bold uppercase leading-[1.45] tracking-[0.1em] text-slate-500">
           {label}
         </p>
         {icon && (
-          <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${iconTone}`}>
+          <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${iconTone}`}>
             {icon}
           </span>
         )}
@@ -71,7 +72,7 @@ function Metric({
 
 function MetricSkeleton() {
   return (
-    <div className="rounded-2xl border border-slate-200/70 bg-white p-4 shadow-card sm:p-5">
+    <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-card sm:p-5">
       <Skeleton className="h-3 w-24" />
       <Skeleton className="mt-3 h-8 w-28" />
       <Skeleton className="mt-2 h-3 w-20" />
@@ -96,7 +97,7 @@ function SalesBars({ items }: { items: SalesReport['items'] }) {
             >
               <div
                 className={`w-full rounded-t-md transition-all duration-300 group-hover:opacity-80 ${
-                  isTop ? 'bg-brand-500' : 'bg-brand-400/70'
+                  isTop ? 'bg-ember-600' : 'bg-brand-200'
                 }`}
                 style={{ height: `${height}%` }}
               />
@@ -290,7 +291,7 @@ export function DashboardPage() {
               <Card
                 className="lg:col-span-2"
                 title="Sales — last 7 days"
-                icon={<TrendingUp className="h-4 w-4 text-slate-400" />}
+                icon={<TrendingUp className="h-4 w-4 text-ember-600" />}
                 actions={
                   <span className="flex items-center gap-1 text-xs text-slate-400">
                     <DollarSign className="h-3.5 w-3.5" />
@@ -310,7 +311,7 @@ export function DashboardPage() {
             )}
 
             {can('TABLES_READ') && (
-              <Card title="Tables" icon={<LayoutGrid className="h-4 w-4 text-slate-400" />}>
+              <Card title="Tables" icon={<LayoutGrid className="h-4 w-4 text-ember-600" />}>
                 <TablePills summary={summary} />
                 <p className="mt-4 text-xs text-slate-400">
                   {summary.tables.available} of {summary.tables.total} tables available right now.
@@ -319,7 +320,7 @@ export function DashboardPage() {
             )}
 
             {canViewReports && (
-              <Card title="Top selling — last 30 days" icon={<BarChart3 className="h-4 w-4 text-slate-400" />}>
+              <Card title="Top selling — last 30 days" icon={<BarChart3 className="h-4 w-4 text-ember-600" />}>
                 {!topItems || topItems.items.length === 0 ? (
                   <EmptyState
                     icon={<BarChart3 className="h-6 w-6" />}
@@ -331,7 +332,7 @@ export function DashboardPage() {
                     {topItems.items.slice(0, 5).map((item, index) => (
                       <li key={item.menuItemId} className="flex items-center justify-between gap-3 py-2.5">
                         <div className="flex items-center gap-3">
-                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-500">
+                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-100 text-xs font-bold text-brand-600">
                             {index + 1}
                           </span>
                           <div>
@@ -352,8 +353,8 @@ export function DashboardPage() {
             {canViewReports && (
               <Card
                 title="Payments — last 30 days"
-                icon={<CreditCard className="h-4 w-4 text-slate-400" />}
-                actions={<TrendingUp className="h-4 w-4 text-slate-400" />}
+                icon={<CreditCard className="h-4 w-4 text-ember-600" />}
+                actions={<TrendingUp className="h-4 w-4 text-ember-600" />}
               >
                 {!payments ? (
                   <div className="space-y-3">
@@ -361,7 +362,10 @@ export function DashboardPage() {
                     <Skeleton className="h-5 w-3/4" />
                   </div>
                 ) : (
-                  <PaymentRows report={payments} />
+                  <>
+                    <PaymentMixBar report={payments} />
+                    <PaymentRows report={payments} />
+                  </>
                 )}
               </Card>
             )}
@@ -369,17 +373,17 @@ export function DashboardPage() {
             {can('RESERVATIONS_READ') && (
               <Card
                 title="Reservations"
-                icon={<CalendarDays className="h-4 w-4 text-slate-400" />}
-                actions={<ReceiptText className="h-4 w-4 text-slate-400" />}
+                icon={<CalendarDays className="h-4 w-4 text-ember-600" />}
+                actions={<ReceiptText className="h-4 w-4 text-ember-600" />}
               >
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between rounded-lg bg-slate-50 px-4 py-3">
+                  <div className="flex items-center justify-between rounded-2xl bg-slate-50 px-4 py-3">
                     <span className="text-sm font-medium text-slate-600">Active today</span>
-                    <span className="text-lg font-bold text-slate-900">{summary.reservations.today}</span>
+                    <span className="text-lg font-bold text-brand-600">{summary.reservations.today}</span>
                   </div>
-                  <div className="flex items-center justify-between rounded-lg bg-slate-50 px-4 py-3">
+                  <div className="flex items-center justify-between rounded-2xl bg-slate-50 px-4 py-3">
                     <span className="text-sm font-medium text-slate-600">Upcoming</span>
-                    <span className="text-lg font-bold text-slate-900">{summary.reservations.upcoming}</span>
+                    <span className="text-lg font-bold text-brand-600">{summary.reservations.upcoming}</span>
                   </div>
                 </div>
               </Card>
@@ -388,15 +392,15 @@ export function DashboardPage() {
             {can('INVENTORY_READ') && (
               <Card
                 title="Inventory health"
-                icon={<Boxes className="h-4 w-4 text-slate-400" />}
-                actions={<TrendingDown className="h-4 w-4 text-slate-400" />}
+                icon={<Boxes className="h-4 w-4 text-ember-600" />}
+                actions={<TrendingDown className="h-4 w-4 text-ember-600" />}
               >
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div className="rounded-lg bg-amber-50 px-4 py-3">
+                  <div className="rounded-2xl bg-amber-50 px-4 py-3">
                     <p className="text-xs font-medium text-amber-700">Low stock</p>
                     <p className="mt-1 text-lg font-bold text-amber-800">{summary.inventory.lowStock}</p>
                   </div>
-                  <div className="rounded-lg bg-red-50 px-4 py-3">
+                  <div className="rounded-2xl bg-red-50 px-4 py-3">
                     <p className="text-xs font-medium text-red-700">Out of stock</p>
                     <p className="mt-1 text-lg font-bold text-red-800">{summary.inventory.outOfStock}</p>
                   </div>

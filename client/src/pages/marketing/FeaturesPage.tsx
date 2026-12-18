@@ -119,15 +119,11 @@ export function FeaturesPage() {
       {/* Hero                                                              */}
       {/* ---------------------------------------------------------------- */}
       <section className="relative overflow-hidden border-b border-slate-200/70">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,var(--tw-gradient-stops))] from-brand-100/60 via-bone-50 to-bone-50"
-        />
-        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div className="relative mx-auto max-w-[1200px] px-4 py-16 sm:px-6 lg:px-8 lg:py-28">
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
             <Reveal>
               <span className="eyebrow">Features</span>
-              <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.06] tracking-[-0.025em] text-ink-950 sm:text-5xl lg:text-[3.25rem]">
+              <h1 className="mt-5 font-display text-4xl font-bold leading-[1.1] text-brand-600 sm:text-5xl lg:text-[3.25rem]">
                 Every module the service touches - already connected.
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-700/80">
@@ -138,14 +134,14 @@ export function FeaturesPage() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
                   to="/register"
-                  className="btn btn-lg group w-full bg-brand-600 text-white shadow-brand-glow hover:bg-brand-500 sm:w-auto"
+                  className="btn btn-lg group w-full bg-ember-600 text-white shadow-sm hover:bg-ember-700 focus:ring-ember-500 sm:w-auto"
                 >
                   Create your workspace
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <Link
                   to="/pricing"
-                  className="btn btn-lg w-full border border-slate-300/80 bg-white text-ink-800 shadow-sm hover:border-slate-400 hover:bg-bone-100 sm:w-auto"
+                  className="btn btn-lg w-full border border-slate-200 bg-white text-brand-600 shadow-sm hover:border-slate-300 hover:bg-bone-100 sm:w-auto"
                 >
                   See pricing
                 </Link>
@@ -184,7 +180,7 @@ export function FeaturesPage() {
       {/* ---------------------------------------------------------------- */}
       {/* Feature grid                                                      */}
       {/* ---------------------------------------------------------------- */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+      <section className="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
         <Reveal>
           <SectionHeading
             eyebrow="The whole product"
@@ -201,11 +197,11 @@ export function FeaturesPage() {
               <Reveal key={feature.title} delay={(index % 2) * 70} as="article">
                 <div className="group relative h-full overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-7 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand-300 hover:shadow-stage-sm">
                   <div className="flex items-start gap-4">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-ink-950 text-brand-300 shadow-sm transition-colors group-hover:bg-brand-600 group-hover:text-white">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-600 transition-colors group-hover:bg-brand-600 group-hover:text-white">
                       <Icon className="h-5 w-5" />
                     </span>
                     <div className="min-w-0">
-                      <h2 className="text-lg font-bold tracking-tight text-ink-950">
+                      <h2 className="text-lg font-bold tracking-tight text-brand-600">
                         {feature.title}
                       </h2>
                       <p className="mt-1.5 text-sm leading-relaxed text-ink-700/75">
@@ -219,7 +215,7 @@ export function FeaturesPage() {
                         key={detail}
                         className="flex items-start gap-2.5 text-sm text-ink-700/80"
                       >
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-ember-600" />
                         {detail}
                       </li>
                     ))}
@@ -235,7 +231,7 @@ export function FeaturesPage() {
       {/* Workspace map + KDS preview                                        */}
       {/* ---------------------------------------------------------------- */}
       <section className="border-y border-slate-200/70 bg-white">
-        <div className="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
+        <div className="mx-auto grid max-w-[1200px] gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
           <Reveal>
             <SectionHeading
               eyebrow="Inside the workspace"
@@ -280,33 +276,29 @@ export function FeaturesPage() {
       {/* Permissions dark band                                             */}
       {/* ---------------------------------------------------------------- */}
       <section className="relative overflow-hidden bg-ink-950">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-32 bottom-0 h-96 w-96 rounded-full bg-brand-500/15 blur-3xl"
-        />
-        <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+        <div className="relative mx-auto max-w-[1200px] px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
             <Reveal>
               <p className="eyebrow-dark">
                 <ScrollText className="h-3.5 w-3.5" />
                 Roles & permissions
               </p>
-              <h2 className="mt-5 font-display text-3xl font-semibold leading-[1.1] tracking-[-0.02em] text-white sm:text-4xl">
+              <h2 className="mt-5 font-display text-3xl font-bold leading-[1.12] text-bone-50 sm:text-4xl">
                 Give every colleague exactly the access they need.
               </h2>
-              <p className="mt-5 text-base leading-relaxed text-slate-300/85 sm:text-lg">
+              <p className="mt-5 text-base leading-relaxed text-brand-200 sm:text-lg">
                 Built-in job roles cover the common cases. Custom roles let you compose explicit
                 capabilities - a bartender who can take payments but never see reports, a stock
                 manager who owns inventory and nothing else.
               </p>
-              <ul className="mt-8 space-y-3 text-sm text-slate-300/90">
+              <ul className="mt-8 space-y-3 text-sm text-brand-200">
                 {[
                   'Permissions are checked server-side on every request',
                   'Changes to a role take effect on the next request',
                   'Audit log records who did what, and when',
                 ].map((line) => (
                   <li key={line} className="flex items-start gap-3">
-                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" />
+                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-ember-300" />
                     {line}
                   </li>
                 ))}
@@ -315,7 +307,7 @@ export function FeaturesPage() {
 
             <Reveal delay={120}>
               <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 shadow-pop backdrop-blur sm:p-8">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ember-300">
                   Example &middot; custom role
                 </p>
                 <p className="mt-2 text-lg font-bold text-white">Floor manager</p>
@@ -334,20 +326,20 @@ export function FeaturesPage() {
                       key={permission.label}
                       className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-xs font-semibold transition ${
                         permission.on
-                          ? 'border-brand-400/40 bg-brand-500/10 text-brand-300'
-                          : 'border-white/10 bg-white/[0.03] text-slate-500'
+                          ? 'border-ember-300/40 bg-ember-300/10 text-ember-200'
+                          : 'border-white/10 bg-white/[0.03] text-brand-200/70'
                       }`}
                     >
                       <span className="truncate">{permission.label}</span>
                       {permission.on ? (
                         <Check className="h-3.5 w-3.5 shrink-0" />
                       ) : (
-                        <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-slate-600" />
+                        <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400" />
                       )}
                     </div>
                   ))}
                 </div>
-                <p className="mt-5 text-xs leading-relaxed text-slate-500">
+                <p className="mt-5 text-xs leading-relaxed text-brand-200/80">
                   Illustrative example. Custom roles are composed in the workspace and enforced on
                   every request the moment they are saved.
                 </p>

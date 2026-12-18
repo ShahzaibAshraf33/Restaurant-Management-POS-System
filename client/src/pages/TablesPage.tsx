@@ -33,9 +33,9 @@ function TableTile({
   onDelete: (table: RestaurantTableProfile) => void;
 }) {
   return (
-    <div className="group relative rounded-lg border border-slate-200 bg-white p-3 shadow-sm transition hover:border-brand-300">
+    <div className="group relative rounded-2xl border border-slate-200 bg-white p-3 shadow-sm transition hover:border-brand-300">
       <div className="flex items-start justify-between gap-2">
-        <p className="text-lg font-bold text-slate-800">
+        <p className="font-display text-xl font-bold text-brand-600">
           {String(table.tableNumber).padStart(2, '0')}
         </p>
         {canManage && (

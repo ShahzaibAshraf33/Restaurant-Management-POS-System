@@ -35,16 +35,16 @@ export function PlatformLayout({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen bg-slate-100">
-      <header className="border-b border-slate-800 bg-slate-900 text-slate-200">
+    <div className="min-h-screen bg-slate-50">
+      <header className="bg-ink-950 text-brand-100">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-4 px-4 py-4 sm:px-6">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ember-600 text-white">
               <Building2 className="h-4 w-4" />
             </span>
             <div className="leading-tight">
               <p className="text-sm font-bold tracking-tight text-white">{PLATFORM_NAME}</p>
-              <p className="text-[11px] text-slate-400">Cross-tenant operations</p>
+              <p className="text-[11px] text-brand-200">Cross-tenant operations</p>
             </div>
           </div>
 

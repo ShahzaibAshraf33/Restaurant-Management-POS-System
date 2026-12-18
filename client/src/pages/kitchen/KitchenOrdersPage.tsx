@@ -129,7 +129,7 @@ export function KitchenOrdersPage() {
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-base font-bold tracking-tight text-slate-900">
+                        <h3 className="text-base font-bold tracking-tight text-brand-600">
                           {ticket.orderNumber}
                           {ticket.ticketNumber > 1 && (
                             <span className="ml-1 text-xs font-medium text-slate-400">
@@ -183,7 +183,7 @@ export function KitchenOrdersPage() {
                   <ul className="mt-3 space-y-1.5">
                     {ticket.items.map((item) => (
                       <li key={item.id} className="flex items-baseline gap-2 text-sm">
-                        <span className="inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-md bg-slate-900 px-1.5 text-xs font-bold text-slate-50">
+                        <span className="inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-md bg-brand-600 px-1.5 text-xs font-bold text-slate-50">
                           {item.quantity}
                         </span>
                         <span className="font-semibold text-slate-800">{item.name}</span>

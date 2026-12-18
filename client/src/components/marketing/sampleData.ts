@@ -13,21 +13,21 @@ export interface SampleDish {
   name: string;
   price: number;
   category: SampleCategory;
-  /** Short prep hint shown under the name on the POS grid. */
+  /** Short course label shown under the name on the POS grid. */
   note: string;
 }
 
 export const SAMPLE_CATEGORIES: SampleCategory[] = ['Starters', 'Mains', 'Desserts', 'Drinks'];
 
 export const SAMPLE_DISHES: SampleDish[] = [
-  { name: 'Burrata & Tomato', price: 12.5, category: 'Starters', note: 'Plate' },
-  { name: 'Garlic Bread', price: 6.0, category: 'Starters', note: 'Grill' },
-  { name: 'Calamari Fritti', price: 11.0, category: 'Starters', note: 'Fryer' },
-  { name: 'Bruschetta', price: 8.5, category: 'Starters', note: 'Cold' },
+  { name: 'Burrata & Tomato', price: 12.5, category: 'Starters', note: 'Starter' },
+  { name: 'Garlic Bread', price: 6.0, category: 'Starters', note: 'Side' },
+  { name: 'Calamari Fritti', price: 11.0, category: 'Starters', note: 'Starter' },
+  { name: 'Bruschetta', price: 9.5, category: 'Starters', note: 'Starter' },
   { name: 'Rigatoni Amatriciana', price: 17.0, category: 'Mains', note: 'Pasta' },
-  { name: 'Margherita Pizza', price: 14.0, category: 'Mains', note: 'Pizza oven' },
-  { name: 'Grilled Salmon', price: 23.5, category: 'Mains', note: 'Grill' },
-  { name: 'Chicken Milanese', price: 19.0, category: 'Mains', note: 'Fryer' },
+  { name: 'Margherita Pizza', price: 16.0, category: 'Mains', note: 'Pizza' },
+  { name: 'Grilled Salmon', price: 23.5, category: 'Mains', note: 'Main' },
+  { name: 'Chicken Milanese', price: 19.0, category: 'Mains', note: 'Main' },
   { name: 'Tiramisu', price: 8.0, category: 'Desserts', note: 'Cold' },
   { name: 'Panna Cotta', price: 7.5, category: 'Desserts', note: 'Cold' },
   { name: 'Espresso', price: 3.0, category: 'Drinks', note: 'Bar' },
@@ -53,12 +53,12 @@ export interface SampleTicket {
 export const SAMPLE_TICKETS: SampleTicket[] = [
   {
     id: '#1042',
-    table: 'Table 7',
+    table: 'Table 1',
     server: 'Maya',
     minutes: 3,
     status: 'Cooking',
     lines: [
-      { name: 'Margherita Pizza', qty: 1, price: 14.0 },
+      { name: 'Margherita Pizza', qty: 1, price: 16.0 },
       { name: 'House Red (glass)', qty: 2, price: 7.0 },
     ],
   },
@@ -66,7 +66,7 @@ export const SAMPLE_TICKETS: SampleTicket[] = [
     id: '#1043',
     table: 'Table 3',
     server: 'Dan',
-    minutes: 9,
+    minutes: 8,
     status: 'Cooking',
     lines: [
       { name: 'Grilled Salmon', qty: 1, price: 23.5 },
@@ -94,32 +94,32 @@ export const SAMPLE_TICKET_TOTAL = SAMPLE_TICKETS[1].lines.reduce(
 );
 
 export const SAMPLE_STATS = [
-  { label: 'Net sales today', value: '$4,281.50', delta: '+12.4%' },
-  { label: 'Orders', value: '168', delta: '+9.1%' },
-  { label: 'Average ticket', value: '$25.48', delta: '+3.0%' },
-  { label: 'Table turn', value: '47 min', delta: '-4 min' },
+  { label: 'Net sales', value: '$4,281.50', delta: '+12.4%' },
+  { label: 'Orders', value: '168', delta: '+8.1%' },
+  { label: 'Avg ticket', value: '$25.48', delta: '+3.9%' },
+  { label: 'Table turn', value: '47 min', delta: '−4 min' },
 ];
 
 /** Hourly sales bars for the reports preview (relative heights, 0-100). */
 export const SAMPLE_SALES_BARS = [
-  { hour: '11a', value: 24 },
-  { hour: '12p', value: 58 },
-  { hour: '1p', value: 72 },
-  { hour: '2p', value: 46 },
-  { hour: '3p', value: 22 },
-  { hour: '4p', value: 18 },
-  { hour: '5p', value: 38 },
-  { hour: '6p', value: 64 },
-  { hour: '7p', value: 88 },
+  { hour: '11a', value: 18 },
+  { hour: '12p', value: 35 },
+  { hour: '1p', value: 64 },
+  { hour: '2p', value: 92 },
+  { hour: '3p', value: 72 },
+  { hour: '4p', value: 41 },
+  { hour: '5p', value: 31 },
+  { hour: '6p', value: 48 },
+  { hour: '7p', value: 74 },
   { hour: '8p', value: 100 },
-  { hour: '9p', value: 76 },
-  { hour: '10p', value: 41 },
+  { hour: '9p', value: 88 },
+  { hour: '10p', value: 54 },
 ];
 
 export const SAMPLE_TOP_DISHES = [
-  { name: 'Margherita Pizza', orders: 42, revenue: '$588.00' },
+  { name: 'Margherita Pizza', orders: 42, revenue: '$672.00' },
   { name: 'Rigatoni Amatriciana', orders: 31, revenue: '$527.00' },
-  { name: 'Grilled Salmon', orders: 24, revenue: '$564.00' },
+  { name: 'Grilled Salmon', orders: 26, revenue: '$611.00' },
   { name: 'Calamari Fritti', orders: 22, revenue: '$242.00' },
 ];
 

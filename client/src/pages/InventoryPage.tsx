@@ -39,14 +39,14 @@ const PAGE_SIZE = 20;
 const MANAGER_ROLES: readonly UserRole[] = ['ADMIN', 'MANAGER'];
 
 const SUMMARY_TONE = {
-  slate: 'bg-slate-100 text-slate-600',
+  slate: 'bg-brand-100 text-ember-600',
   green: 'bg-emerald-50 text-emerald-600',
   amber: 'bg-amber-50 text-amber-600',
   red: 'bg-red-50 text-red-600',
 } as const;
 
 const SUMMARY_VALUE_TONE = {
-  slate: 'text-slate-900',
+  slate: 'text-brand-600',
   green: 'text-emerald-600',
   amber: 'text-amber-600',
   red: 'text-red-600',
@@ -66,7 +66,7 @@ function SummaryCard({
   loading: boolean;
 }) {
   return (
-    <div className="flex items-start justify-between gap-3 rounded-2xl border border-slate-200/70 bg-white p-4 shadow-card transition hover:border-slate-300/70 hover:shadow-lifted">
+    <div className="flex items-start justify-between gap-3 rounded-3xl border border-slate-200 bg-white p-4 shadow-card transition hover:border-slate-300/70 hover:shadow-lifted">
       <div className="min-w-0">
         <p className="truncate text-[11px] font-bold uppercase tracking-[0.1em] text-slate-400">{label}</p>
         {loading || value === null ? (
@@ -77,7 +77,7 @@ function SummaryCard({
           </p>
         )}
       </div>
-      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${SUMMARY_TONE[tone]}`}>
+      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${SUMMARY_TONE[tone]}`}>
         {icon}
       </span>
     </div>

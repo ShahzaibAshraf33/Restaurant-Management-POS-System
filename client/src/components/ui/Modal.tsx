@@ -36,7 +36,7 @@ export function Modal({
       aria-modal="true"
     >
       <div
-        className="absolute inset-0 animate-fade-in bg-slate-900/40 backdrop-blur-[2px]"
+        className="absolute inset-0 animate-fade-in bg-ink-950/50 backdrop-blur-[2px]"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -46,10 +46,10 @@ export function Modal({
         dialog. The header and footer stay put while only the body scrolls.
       */}
       <div
-        className={`relative flex w-full animate-fade-in flex-col bg-white shadow-pop sm:max-h-[85vh] sm:animate-scale-in sm:rounded-2xl ${maxWidthClass}`}
+        className={`relative flex w-full animate-fade-in flex-col bg-white shadow-pop sm:max-h-[85vh] sm:animate-scale-in overflow-hidden sm:rounded-3xl ${maxWidthClass}`}
       >
         <header className="flex shrink-0 items-center justify-between border-b border-slate-100 px-5 py-4">
-          <h3 className="text-[15px] font-bold tracking-tight text-slate-900">{title}</h3>
+          <h3 className="font-display text-lg font-bold text-brand-600">{title}</h3>
           <button
             type="button"
             onClick={onClose}

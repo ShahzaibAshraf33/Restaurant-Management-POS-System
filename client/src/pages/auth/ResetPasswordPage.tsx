@@ -58,7 +58,7 @@ export function ResetPasswordPage() {
   if (!token) {
     return (
       <AuthShell>
-        <h1 className="text-lg font-semibold text-slate-900">Invalid reset link</h1>
+        <h1 className="font-display text-2xl font-bold text-brand-600">Invalid reset link</h1>
         <p className="mt-2 text-sm text-slate-500">
           This link is missing its token. Request a new one from the login screen.
         </p>
@@ -71,7 +71,7 @@ export function ResetPasswordPage() {
 
   return (
     <AuthShell>
-      <h1 className="text-lg font-semibold text-slate-900">Choose a new password</h1>
+      <h1 className="font-display text-2xl font-bold text-brand-600">Choose a new password</h1>
       <p className="mt-1 text-sm text-slate-500">
         Your password must be at least 8 characters and include a letter and a number.
       </p>

@@ -58,18 +58,14 @@ export function AboutPage() {
       {/* Hero                                                              */}
       {/* ---------------------------------------------------------------- */}
       <section className="relative overflow-hidden border-b border-slate-200/70">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,var(--tw-gradient-stops))] from-ember-100/60 via-bone-50 to-bone-50"
-        />
-        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div className="relative mx-auto max-w-[1200px] px-4 py-16 sm:px-6 lg:px-8 lg:py-28">
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
             <Reveal>
               <span className="eyebrow">
                 <Sparkles className="h-3.5 w-3.5" />
                 About us
               </span>
-              <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.06] tracking-[-0.025em] text-ink-950 sm:text-5xl lg:text-[3.25rem]">
+              <h1 className="mt-5 font-display text-4xl font-bold leading-[1.1] text-brand-600 sm:text-5xl lg:text-[3.25rem]">
                 We build tools for people who work nights.
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-700/80">
@@ -79,14 +75,14 @@ export function AboutPage() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
                   to="/register"
-                  className="btn btn-lg group w-full bg-brand-600 text-white shadow-brand-glow hover:bg-brand-500 sm:w-auto"
+                  className="btn btn-lg group w-full bg-ember-600 text-white shadow-sm hover:bg-ember-700 focus:ring-ember-500 sm:w-auto"
                 >
                   Create your workspace
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <Link
                   to="/contact"
-                  className="btn btn-lg w-full border border-slate-300/80 bg-white text-ink-800 shadow-sm hover:border-slate-400 hover:bg-bone-100 sm:w-auto"
+                  className="btn btn-lg w-full border border-slate-200 bg-white text-brand-600 shadow-sm hover:border-slate-300 hover:bg-bone-100 sm:w-auto"
                 >
                   Talk to us
                 </Link>
@@ -119,7 +115,7 @@ export function AboutPage() {
       {/* ---------------------------------------------------------------- */}
       {/* Why we exist                                                      */}
       {/* ---------------------------------------------------------------- */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+      <section className="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <Reveal>
             <SectionHeading
@@ -135,7 +131,7 @@ export function AboutPage() {
             </p>
             <Link
               to="/features"
-              className="group mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:text-brand-600"
+              className="group mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-ember-600 hover:text-ember-700"
             >
               See how the modules fit together
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -153,7 +149,7 @@ export function AboutPage() {
                 decoding="async"
                 className="aspect-[4/3] w-full object-cover"
               />
-              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950/85 to-transparent p-6">
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950/90 to-transparent p-6">
                 <p className="text-sm font-medium text-white">
                   The same counter, the same platform - at every venue in the group.
                 </p>
@@ -167,7 +163,7 @@ export function AboutPage() {
       {/* What we believe                                                    */}
       {/* ---------------------------------------------------------------- */}
       <section className="border-y border-slate-200/70 bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+        <div className="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
           <Reveal>
             <SectionHeading
               eyebrow="What we believe"
@@ -182,10 +178,10 @@ export function AboutPage() {
               return (
                 <Reveal key={belief.title} delay={index * 70} as="article">
                   <div className="group h-full rounded-3xl border border-slate-200/80 bg-bone-50 p-7 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand-300 hover:bg-white hover:shadow-stage-sm">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-ink-950 text-brand-300 shadow-sm transition-colors group-hover:bg-brand-600 group-hover:text-white">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-100 text-brand-600 transition-colors group-hover:bg-brand-600 group-hover:text-white">
                       <Icon className="h-5 w-5" />
                     </span>
-                    <h3 className="mt-5 text-lg font-bold tracking-tight text-ink-950">
+                    <h3 className="mt-5 text-lg font-bold tracking-tight text-brand-600">
                       {belief.title}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-ink-700/75">{belief.body}</p>
@@ -201,30 +197,26 @@ export function AboutPage() {
       {/* How we work                                                        */}
       {/* ---------------------------------------------------------------- */}
       <section className="relative overflow-hidden bg-ink-950">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand-500/15 blur-3xl"
-        />
-        <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+        <div className="relative mx-auto max-w-[1200px] px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
             <Reveal>
               <p className="eyebrow-dark">How we work</p>
-              <h2 className="mt-5 font-display text-3xl font-semibold leading-[1.1] tracking-[-0.02em] text-white sm:text-4xl">
+              <h2 className="mt-5 font-display text-3xl font-bold leading-[1.12] text-bone-50 sm:text-4xl">
                 Quiet software, loud results.
               </h2>
-              <p className="mt-5 text-base leading-relaxed text-slate-300/85 sm:text-lg">
+              <p className="mt-5 text-base leading-relaxed text-brand-200 sm:text-lg">
                 We are engineers and operators who would rather ship one screen that survives
                 service than ten that demo well. The product is deliberately conservative: it does
                 what a restaurant needs, and it does not hold your data hostage if you leave.
               </p>
-              <ul className="mt-8 space-y-3 text-sm text-slate-300/90">
+              <ul className="mt-8 space-y-3 text-sm text-brand-200">
                 {[
                   'Your menu, prices, recipes and reports stay yours',
                   'Export and exit whenever you choose',
                   'Human support - you talk to the people who build it',
                 ].map((line) => (
                   <li key={line} className="flex items-start gap-3">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" />
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-ember-300" />
                     {line}
                   </li>
                 ))}
@@ -236,13 +228,13 @@ export function AboutPage() {
                 {PRINCIPLES.map((principle) => (
                   <div
                     key={principle.title}
-                    className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition hover:border-brand-400/40 hover:bg-white/[0.06]"
+                    className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition hover:border-ember-300/40 hover:bg-white/[0.06]"
                   >
                     <p className="flex items-center gap-2 text-sm font-bold text-white">
-                      <UtensilsCrossed className="h-4 w-4 text-brand-400" />
+                      <UtensilsCrossed className="h-4 w-4 text-ember-300" />
                       {principle.title}
                     </p>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-400">{principle.body}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-brand-200/90">{principle.body}</p>
                   </div>
                 ))}
               </div>

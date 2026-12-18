@@ -90,7 +90,7 @@ function TicketTile({
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-xl font-bold tracking-tight text-slate-900">
+            <h3 className="text-xl font-bold tracking-tight text-brand-600">
               {ticket.tableNumber !== null ? `T${String(ticket.tableNumber).padStart(2, '0')}` : ticket.orderNumber}
             </h3>
             <Badge variant={ORDER_TYPE_BADGE[ticket.orderType]}>{ORDER_TYPE_LABELS[ticket.orderType]}</Badge>
@@ -113,7 +113,7 @@ function TicketTile({
       <ul className="mt-3 space-y-2">
         {ticket.items.map((item) => (
           <li key={item.id} className="flex items-baseline gap-2 text-[15px]">
-            <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-md bg-slate-900 px-2 font-bold text-slate-50">
+            <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-md bg-brand-600 px-2 font-bold text-slate-50">
               {item.quantity}
             </span>
             <span className="font-semibold text-slate-800">{item.name}</span>
@@ -270,7 +270,7 @@ export function KdsPage() {
                   <span className={`h-2 w-2 rounded-full ${COLUMN_ACCENT[column.key] ?? 'bg-slate-300'}`} aria-hidden="true" />
                   {column.label}
                 </h2>
-                <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-slate-900 px-1.5 text-xs font-bold text-white">
+                <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-brand-600 px-1.5 text-xs font-bold text-white">
                   {byColumn[column.key].length}
                 </span>
               </div>

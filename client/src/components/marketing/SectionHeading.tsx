@@ -22,21 +22,21 @@ export function SectionHeading({
   const dark = tone === 'dark';
 
   return (
-    <div className={`${centered ? 'mx-auto max-w-3xl text-center' : 'max-w-2xl'} ${className}`}>
+    <div className={`${centered ? 'mx-auto max-w-[940px] text-center' : 'max-w-2xl'} ${className}`}>
       {eyebrow ? (
-        <p className={dark ? 'eyebrow-dark' : 'eyebrow'}>{eyebrow}</p>
+        <p className={dark ? 'eyebrow-dark' : 'eyebrow-plain'}>{eyebrow}</p>
       ) : null}
       <h2
-        className={`mt-4 font-display text-3xl font-semibold leading-[1.08] tracking-[-0.02em] sm:text-4xl lg:text-[2.75rem] ${
-          dark ? 'text-white' : 'text-ink-950'
-        }`}
+        className={`mt-4 font-display text-3xl font-bold leading-[1.12] sm:text-4xl lg:text-[52px] ${
+          centered ? 'text-balance' : ''
+        } ${dark ? 'text-bone-50' : 'text-brand-600'}`}
       >
         {title}
       </h2>
       {lede ? (
         <p
-          className={`mt-4 text-base leading-relaxed sm:text-lg ${
-            dark ? 'text-slate-300/90' : 'text-ink-700/75'
+          className={`mt-5 text-base leading-relaxed sm:text-lg ${centered ? 'mx-auto max-w-3xl' : 'max-w-[620px]'} ${
+            dark ? 'text-brand-200' : 'text-ink-700/80'
           }`}
         >
           {lede}

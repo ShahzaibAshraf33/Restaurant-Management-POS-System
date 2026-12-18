@@ -13,8 +13,8 @@ export default {
           backgroundImage:
             'linear-gradient(to right, #fff 30%, rgba(255,255,255,0)),' +
             'linear-gradient(to right, rgba(255,255,255,0), #fff 70%),' +
-            'linear-gradient(to right, rgba(15,23,42,0.08), rgba(15,23,42,0)),' +
-            'linear-gradient(to left, rgba(15,23,42,0.08), rgba(15,23,42,0))',
+            'linear-gradient(to right, rgba(46,66,52,0.08), rgba(46,66,52,0)),' +
+            'linear-gradient(to left, rgba(46,66,52,0.08), rgba(46,66,52,0))',
           backgroundPosition: 'left center, right center, left center, right center',
           backgroundRepeat: 'no-repeat',
           backgroundSize: '36px 100%, 36px 100%, 12px 100%, 12px 100%',
@@ -27,7 +27,7 @@ export default {
     extend: {
       fontFamily: {
         sans: [
-          'Inter',
+          'Nunito',
           'ui-sans-serif',
           'system-ui',
           '-apple-system',
@@ -37,64 +37,98 @@ export default {
           'Arial',
           'sans-serif',
         ],
-        // Marketing display face. Loaded from Google Fonts in index.html with a
-        // serif fallback so headings stay readable if the CDN is unavailable.
-        display: ['Fraunces', 'Georgia', 'Cambria', 'Times New Roman', 'serif'],
+        // Rounded display face for headings on the site and in the workspace.
+        // Loaded from Google Fonts in index.html.
+        display: ['"Balsamiq Sans"', 'Nunito', 'ui-rounded', 'system-ui', 'sans-serif'],
       },
       colors: {
+        // Forest / sage green: headings, selected states, positive accents.
         brand: {
-          50: '#ecfdf5',
-          100: '#d1fae5',
-          200: '#a7f3d0',
-          300: '#6ee7b7',
-          400: '#34d399',
-          500: '#10b981',
-          600: '#059669',
-          700: '#047857',
-          800: '#065f46',
-          900: '#064e3b',
+          50: '#eff4ec',
+          100: '#dde6d6',
+          200: '#cfdbc9',
+          300: '#a9bfa5',
+          400: '#7f9d7f',
+          500: '#5a7b5f',
+          600: '#3e5a45',
+          700: '#344d3b',
+          800: '#2e4234',
+          900: '#233328',
         },
-        // Deep green-black used for dark marketing bands and the footer.
-        ink: {
-          950: '#070d0b',
-          900: '#0b1512',
-          800: '#11201b',
-          700: '#1a2d26',
-          600: '#26413a',
-        },
-        // Warm paper tones for marketing page backgrounds.
-        bone: {
-          50: '#fdfcfa',
-          100: '#f8f6f1',
-          200: '#f0ede5',
-          300: '#e3dfd3',
-          400: '#cdc7b7',
-        },
-        // Warm restaurant accent, used sparingly for emphasis.
+        // Terracotta: primary actions, links and chart highlights.
         ember: {
-          50: '#fff5ed',
-          100: '#ffead9',
-          200: '#ffd1b2',
-          300: '#ffb181',
-          400: '#fb8a4b',
-          500: '#f36a1e',
-          600: '#e45210',
-          700: '#bc3c0c',
-          800: '#953112',
-          900: '#782b12',
+          50: '#fdf0e7',
+          100: '#fadfce',
+          200: '#f3c7a8',
+          300: '#e8a574',
+          400: '#dd8149',
+          500: '#cf6a34',
+          600: '#c25a26',
+          700: '#a2481c',
+          800: '#83391a',
+          900: '#6a3018',
+        },
+        // Deep forest for dark bands, the sidebar and the footer. 700 is the
+        // warm grey used for body copy on the marketing site.
+        ink: {
+          950: '#2e4234',
+          900: '#36503f',
+          800: '#3e5a45',
+          700: '#45483f',
+          600: '#5b5e53',
+        },
+        // Cream page backgrounds.
+        bone: {
+          50: '#fbf6ec',
+          100: '#f7f0e2',
+          200: '#f3ecdf',
+          300: '#e9dfcc',
+          400: '#9a7640',
+        },
+        // The neutral, success and info ramps used by every workspace page are
+        // warmed to sit on cream. Overriding them here keeps all screens on one
+        // palette without page-level colour classes.
+        slate: {
+          50: '#fbf7ee',
+          100: '#f4eee1',
+          200: '#e8e0cf',
+          300: '#d5cbb7',
+          400: '#857f71',
+          500: '#6b685c',
+          600: '#56564b',
+          700: '#42463c',
+          800: '#2f382f',
+          900: '#263a2d',
+          950: '#1f2e24',
+        },
+        emerald: {
+          50: '#e9f1e4',
+          100: '#dbe8d4',
+          400: '#7fae82',
+          500: '#4f8a5b',
+          600: '#3d7449',
+          700: '#33603d',
+          800: '#2b4f34',
+        },
+        sky: {
+          50: '#eaf1f3',
+          100: '#d8e6ea',
+          400: '#6fa0b0',
+          500: '#4a8296',
+          600: '#3a6c7f',
+          700: '#325a69',
+          800: '#2b4a56',
         },
       },
       boxShadow: {
-        card: '0 1px 2px 0 rgb(15 23 42 / 0.04), 0 1px 3px 0 rgb(15 23 42 / 0.04)',
-        lifted:
-          '0 4px 6px -1px rgb(15 23 42 / 0.06), 0 2px 4px -2px rgb(15 23 42 / 0.04)',
-        pop: '0 20px 45px -12px rgb(15 23 42 / 0.25), 0 8px 16px -8px rgb(15 23 42 / 0.12)',
-        'brand-glow': '0 4px 14px -4px rgb(16 185 129 / 0.45)',
+        card: '0 1px 2px 0 rgb(46 66 52 / 0.04), 0 2px 6px -2px rgb(46 66 52 / 0.05)',
+        lifted: '0 8px 20px -10px rgb(46 66 52 / 0.18), 0 2px 4px -2px rgb(46 66 52 / 0.05)',
+        pop: '0 20px 45px -14px rgb(46 66 52 / 0.28), 0 8px 16px -8px rgb(46 66 52 / 0.12)',
+        'brand-glow': '0 6px 16px -8px rgb(194 90 38 / 0.55)',
         // Large, soft shadow for the product preview stages on marketing pages.
-        stage:
-          '0 32px 70px -28px rgb(7 13 11 / 0.35), 0 12px 24px -16px rgb(7 13 11 / 0.2)',
+        stage: '0 34px 60px -30px rgb(46 66 52 / 0.38), 0 10px 24px -16px rgb(46 66 52 / 0.16)',
         'stage-sm':
-          '0 18px 40px -20px rgb(7 13 11 / 0.28), 0 6px 14px -10px rgb(7 13 11 / 0.16)',
+          '0 22px 44px -24px rgb(46 66 52 / 0.32), 0 6px 14px -10px rgb(46 66 52 / 0.14)',
       },
       keyframes: {
         'fade-in': {

@@ -40,7 +40,7 @@ export function ForgotPasswordPage() {
     <AuthShell>
       {sent ? (
         <div className="text-center">
-          <h1 className="text-lg font-semibold text-slate-900">Check your email</h1>
+          <h1 className="font-display text-2xl font-bold text-brand-600">Check your email</h1>
           <p className="mt-2 text-sm text-slate-500">
             If an account exists for that address, a password reset link has been sent. In
             development the link is printed to the server console instead of emailed.
@@ -51,7 +51,7 @@ export function ForgotPasswordPage() {
         </div>
       ) : (
         <>
-          <h1 className="text-lg font-semibold text-slate-900">Reset your password</h1>
+          <h1 className="font-display text-2xl font-bold text-brand-600">Reset your password</h1>
           <p className="mt-1 text-sm text-slate-500">
             Enter your account email and we will send you a reset link.
           </p>
@@ -71,7 +71,7 @@ export function ForgotPasswordPage() {
             </button>
           </form>
           <p className="mt-4 text-center text-sm text-slate-500">
-            <Link to="/login" className="font-medium text-brand-600 hover:text-brand-700">
+            <Link to="/login" className="font-medium text-ember-600 hover:text-ember-700">
               Back to sign in
             </Link>
           </p>

@@ -45,7 +45,7 @@ export function Topbar() {
   }
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-slate-200/80 bg-white px-4 md:px-6">
+    <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-slate-200 bg-[#faf8f6] px-4 md:px-6">
       <div className="flex min-w-0 items-center gap-3">
         <button
           type="button"
@@ -57,11 +57,11 @@ export function Topbar() {
         </button>
         <div className="min-w-0 leading-tight">
           {activeSection && activeItem ? (
-            <p className="hidden text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400 sm:block">
+            <p className="hidden text-[11px] font-semibold uppercase tracking-[0.14em] text-ember-700 sm:block">
               {activeSection.title}
             </p>
           ) : null}
-          <h2 className="truncate text-sm font-bold tracking-tight text-slate-900 md:text-[15px]">
+          <h2 className="truncate text-sm font-bold text-brand-600 md:text-base">
             {activeItem?.label ?? (user?.restaurantName?.trim() || APP_NAME)}
           </h2>
         </div>
@@ -71,7 +71,7 @@ export function Topbar() {
         <Badge variant={import.meta.env.DEV ? 'blue' : 'green'}>{ENV_LABEL}</Badge>
         {user && (
           <div className="hidden items-center gap-2.5 sm:flex">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-brand-700 text-xs font-bold text-white shadow-sm shadow-brand-600/30 ring-1 ring-brand-700/20">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-ember-200">
               {initials(user.name)}
             </span>
             <div className="leading-tight">
@@ -83,7 +83,7 @@ export function Topbar() {
         <button
           type="button"
           onClick={handleLogout}
-          className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-sm font-medium text-slate-600 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900"
+          className="btn-secondary px-3 py-1.5"
           title="Sign out"
           disabled={loggingOut}
         >

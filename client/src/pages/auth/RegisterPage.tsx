@@ -373,7 +373,7 @@ export function RegisterPage() {
   return (
     <LoginShell illustration={<LoginIllustration className="h-full w-full max-w-[460px]" />}>
       <StepProgress step={step} />
-      <h1 className="text-2xl font-bold tracking-tight text-slate-900">{meta.title}</h1>
+      <h1 className="font-display text-3xl font-bold text-brand-600">{meta.title}</h1>
       <p className="mt-1.5 text-sm text-slate-500">
         {step === 4 && pending ? (
           <>
@@ -585,7 +585,7 @@ export function RegisterPage() {
                 type="button"
                 onClick={onResend}
                 disabled={resendIn > 0 || resendingOtp}
-                className="font-medium text-brand-600 hover:text-brand-700 disabled:cursor-not-allowed disabled:text-slate-400"
+                className="font-medium text-ember-600 hover:text-ember-700 disabled:cursor-not-allowed disabled:text-slate-400"
               >
                 {resendingOtp
                   ? 'Sending…'
@@ -636,7 +636,7 @@ export function RegisterPage() {
 
       <p className="mt-6 text-center text-sm text-slate-500">
         Already have an account?{' '}
-        <Link to="/login" className="font-medium text-brand-600 hover:text-brand-700">
+        <Link to="/login" className="font-medium text-ember-600 hover:text-ember-700">
           Sign In
         </Link>
       </p>

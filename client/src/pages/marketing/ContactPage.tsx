@@ -26,17 +26,13 @@ export function ContactPage() {
       {/* Hero                                                              */}
       {/* ---------------------------------------------------------------- */}
       <section className="relative overflow-hidden border-b border-slate-200/70">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,var(--tw-gradient-stops))] from-brand-100/60 via-bone-50 to-bone-50"
-        />
-        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+        <div className="relative mx-auto max-w-[1200px] px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <Reveal className="max-w-2xl">
             <span className="eyebrow">
               <MessageSquare className="h-3.5 w-3.5" />
               Contact
             </span>
-            <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.06] tracking-[-0.025em] text-ink-950 sm:text-5xl">
+            <h1 className="mt-5 font-display text-4xl font-bold leading-[1.1] text-brand-600 sm:text-5xl">
               Talk to us.
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-ink-700/80">
@@ -50,7 +46,7 @@ export function ContactPage() {
       {/* ---------------------------------------------------------------- */}
       {/* Channels + form                                                   */}
       {/* ---------------------------------------------------------------- */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <section className="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div className="grid gap-10 lg:grid-cols-5 lg:gap-14">
           {/* Left: how we work */}
           <Reveal className="lg:col-span-2">
@@ -61,7 +57,7 @@ export function ContactPage() {
             />
 
             <div className="mt-8 rounded-3xl border border-slate-200/80 bg-bone-100 p-6">
-              <p className="flex items-center gap-2 text-sm font-bold text-ink-950">
+              <p className="flex items-center gap-2 text-sm font-bold text-brand-600">
                 <Clock className="h-4 w-4 text-brand-600" />
                 What happens next
               </p>
@@ -71,7 +67,7 @@ export function ContactPage() {
                     key={step}
                     className="flex items-start gap-2.5 text-sm text-ink-700/80"
                   >
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-ember-600" />
                     {step}
                   </li>
                 ))}
@@ -100,7 +96,7 @@ export function ContactPage() {
           <Reveal delay={120} className="lg:col-span-3">
             <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-stage ring-1 ring-slate-900/5">
               <div className="border-b border-slate-100 bg-bone-50 px-6 py-5 sm:px-8">
-                <p className="text-lg font-bold tracking-tight text-ink-950">Send us a message</p>
+                <p className="text-lg font-bold tracking-tight text-brand-600">Send us a message</p>
                 <p className="mt-1 text-sm text-ink-700/70">
                   Tell us about your venue and what you are trying to solve.
                 </p>
@@ -109,11 +105,11 @@ export function ContactPage() {
               <div className="p-6 sm:p-8">
                 {sent ? (
                   <div className="flex min-h-[360px] flex-col items-center justify-center gap-4 text-center">
-                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-100 text-brand-700 ring-4 ring-brand-50">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-100 text-ember-600 ring-4 ring-brand-50">
                       <Check className="h-7 w-7" />
                     </span>
                     <div>
-                      <p className="text-lg font-bold text-ink-950">
+                      <p className="text-lg font-bold text-brand-600">
                         Thanks - we got your message.
                       </p>
                       <p className="mt-1.5 text-sm text-ink-700/75">
@@ -225,7 +221,7 @@ export function ContactPage() {
 
                     <button
                       type="submit"
-                      className="btn btn-lg group w-full bg-brand-600 text-white shadow-brand-glow hover:bg-brand-500"
+                      className="btn btn-lg group w-full bg-ember-600 text-white shadow-sm hover:bg-ember-700 focus:ring-ember-500"
                       disabled={isLoading}
                     >
                       {isLoading ? (

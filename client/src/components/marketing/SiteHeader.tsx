@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, UtensilsCrossed, X, ArrowRight } from 'lucide-react';
+import { Menu, Utensils, X, ArrowRight } from 'lucide-react';
 import { APP_NAME } from '@/constants/routes';
 
 const NAV_LINKS = [
@@ -12,20 +12,20 @@ const NAV_LINKS = [
 ];
 
 /** Brand mark shared by the navbar, footer and mobile drawer. */
-export function BrandMark({ size = 'md' }: { size?: 'sm' | 'md' }) {
-  const box = size === 'sm' ? 'h-8 w-8 rounded-lg' : 'h-10 w-10 rounded-xl';
-  const icon = size === 'sm' ? 'h-4 w-4' : 'h-5 w-5';
+export function BrandMark({ tone = 'forest' }: { tone?: 'forest' | 'ember' }) {
   return (
     <span
-      className={`flex ${box} items-center justify-center bg-gradient-to-br from-brand-400 to-brand-700 text-white shadow-sm shadow-brand-700/30 ring-1 ring-brand-700/20`}
+      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
+        tone === 'ember' ? 'bg-ember-600 text-white' : 'bg-brand-600 text-ember-200'
+      }`}
     >
-      <UtensilsCrossed className={icon} />
+      <Utensils className="h-[18px] w-[18px]" />
     </span>
   );
 }
 
 /**
- * Sticky public-site navbar: transparent over the hero, glass-blurred once the
+ * Sticky public-site navbar: a flat pale bar that gains a soft shadow once the
  * page scrolls. Fully separate from the authenticated application shell.
  */
 export function SiteHeader() {
@@ -51,24 +51,24 @@ export function SiteHeader() {
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled || open
-          ? 'border-b border-slate-200/70 bg-white/85 shadow-lifted backdrop-blur-xl'
-          : 'border-b border-transparent bg-transparent'
+          ? 'border-b border-slate-200 bg-[#faf8f6]/95 shadow-lifted backdrop-blur-xl'
+          : 'border-b border-slate-200 bg-[#faf8f6]'
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-[1200px] items-center gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
         <Link to="/" className="group flex shrink-0 items-center gap-2.5" aria-label={`${APP_NAME} home`}>
           <BrandMark />
           <span className="leading-tight">
-            <span className="block text-[15px] font-bold tracking-tight text-ink-950">
+            <span className="block text-[15px] font-bold text-brand-600">
               {APP_NAME}
             </span>
-            <span className="block text-[10px] font-medium uppercase tracking-[0.18em] text-slate-400">
+            <span className="block text-[10px] font-medium uppercase tracking-[0.18em] text-slate-500">
               Restaurant OS
             </span>
           </span>
         </Link>
 
-        <nav className="ml-auto hidden items-center gap-1 lg:flex" aria-label="Main">
+        <nav className="mx-auto hidden items-center gap-3 lg:flex" aria-label="Main">
           {NAV_LINKS.map((link) => (
             <NavLink
               key={link.to}
@@ -77,8 +77,8 @@ export function SiteHeader() {
               className={({ isActive }) =>
                 `relative rounded-lg px-3 py-2 text-sm transition-colors ${
                   isActive
-                    ? 'font-semibold text-ink-950'
-                    : 'text-slate-600 hover:text-ink-950'
+                    ? 'font-semibold text-brand-600'
+                    : 'text-slate-600 hover:text-brand-600'
                 }`
               }
             >
@@ -87,7 +87,7 @@ export function SiteHeader() {
                   {link.label}
                   <span
                     aria-hidden="true"
-                    className={`absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-brand-500 transition-transform duration-200 ${
+                    className={`absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-ember-500 transition-transform duration-200 ${
                       isActive ? 'scale-x-100' : 'scale-x-0'
                     }`}
                   />
@@ -97,13 +97,16 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="ml-auto hidden items-center gap-2 lg:ml-4 lg:flex">
-          <Link to="/login" className="btn-ghost">
+        <div className="hidden items-center gap-2 lg:flex">
+          <Link
+            to="/login"
+            className="rounded-full px-4 py-2 text-[15px] text-slate-800 transition-colors hover:text-brand-600"
+          >
             Sign in
           </Link>
           <Link
             to="/register"
-            className="btn group bg-ink-950 text-white shadow-sm hover:bg-ink-800 focus:ring-brand-500"
+            className="btn-primary group px-5 py-3"
           >
             Get started
             <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -124,7 +127,7 @@ export function SiteHeader() {
       {/* Mobile drawer */}
       {open ? (
         <div className="max-h-[calc(100dvh-64px)] overflow-y-auto border-t border-slate-200/70 bg-white lg:hidden">
-          <nav className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6" aria-label="Mobile">
+          <nav className="mx-auto flex max-w-[1200px] flex-col gap-1 px-4 py-4 sm:px-6" aria-label="Mobile">
             {NAV_LINKS.map((link) => (
               <NavLink
                 key={link.to}
@@ -152,7 +155,7 @@ export function SiteHeader() {
               </Link>
               <Link
                 to="/register"
-                className="btn justify-center bg-ink-950 text-white hover:bg-ink-800 focus:ring-brand-500"
+                className="btn-primary justify-center"
                 onClick={() => setOpen(false)}
               >
                 Get started

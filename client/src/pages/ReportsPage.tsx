@@ -7,6 +7,7 @@ import { Card } from '@/components/ui/Card';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Badge } from '@/components/ui/Badge';
+import { PaymentMixBar } from '@/components/analytics/PaymentMixBar';
 import {
   useGetOrderAnalyticsReportQuery,
   useGetPaymentMethodsReportQuery,
@@ -164,7 +165,7 @@ export function ReportsPage() {
           <Card
             className="lg:col-span-2"
             title="Sales by day"
-            icon={<TrendingUp className="h-4 w-4 text-slate-400" />}
+            icon={<TrendingUp className="h-4 w-4 text-ember-600" />}
             actions={
               <div className="text-right text-xs text-slate-400">
                 <p>
@@ -216,7 +217,7 @@ export function ReportsPage() {
             )}
           </Card>
 
-          <Card title="Top selling items" icon={<BarChart3 className="h-4 w-4 text-slate-400" />}>
+          <Card title="Top selling items" icon={<BarChart3 className="h-4 w-4 text-ember-600" />}>
             {!topItems ? (
               <div className="space-y-3">
                 <Skeleton className="h-5 w-full" />
@@ -233,7 +234,7 @@ export function ReportsPage() {
                 {topItems.items.map((item, index) => (
                   <li key={item.menuItemId} className="flex items-center justify-between gap-3 py-2.5">
                     <div className="flex items-center gap-3">
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-500">
+                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-100 text-xs font-bold text-brand-600">
                         {index + 1}
                       </span>
                       <div>
@@ -252,7 +253,7 @@ export function ReportsPage() {
 
           <Card
             title="Payment methods"
-            icon={<CreditCard className="h-4 w-4 text-slate-400" />}
+            icon={<CreditCard className="h-4 w-4 text-ember-600" />}
             actions={payments ? <Badge variant="slate">{formatMoney(payments.total)} total</Badge> : undefined}
           >
             {!payments ? (
@@ -267,7 +268,9 @@ export function ReportsPage() {
                 description="Payments within the selected dates appear here (net of refunds)."
               />
             ) : (
-              <ul className="divide-y divide-slate-100">
+              <>
+                <PaymentMixBar report={payments} />
+                <ul className="divide-y divide-slate-100">
                 {payments.items.map((item) => (
                   <li key={item.method} className="flex items-center justify-between gap-3 py-2.5">
                     <Badge variant={PAYMENT_METHOD_BADGE[item.method]}>{PAYMENT_METHOD_LABELS[item.method]}</Badge>
@@ -279,14 +282,15 @@ export function ReportsPage() {
                     </div>
                   </li>
                 ))}
-              </ul>
+                </ul>
+              </>
             )}
           </Card>
 
           <Card
             className="lg:col-span-2"
             title="Order mix"
-            icon={<ReceiptText className="h-4 w-4 text-slate-400" />}
+            icon={<ReceiptText className="h-4 w-4 text-ember-600" />}
             actions={breakdown ? <Badge variant="slate">{formatMoney(breakdownTotal(breakdown))} total</Badge> : undefined}
           >
             {!breakdown ? (

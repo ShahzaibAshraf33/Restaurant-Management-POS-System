@@ -10,7 +10,7 @@ export function PageHeader({ title, description, actions }: PageHeaderProps) {
   return (
     <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
       <div className="min-w-0">
-        <h1 className="text-2xl font-bold tracking-[-0.02em] text-slate-900 md:text-[1.7rem]">
+        <h1 className="font-display text-[1.75rem] font-bold leading-tight text-brand-600 md:text-[2rem]">
           {title}
         </h1>
         {description && (

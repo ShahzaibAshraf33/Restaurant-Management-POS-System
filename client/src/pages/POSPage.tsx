@@ -511,10 +511,10 @@ export function POSPage() {
                       <button
                         key={item.id}
                         type="button"
-                        className={`flex min-h-[7rem] flex-col rounded-xl border p-3 text-left text-sm transition active:scale-[0.99] ${
+                        className={`flex min-h-[7rem] flex-col rounded-2xl border p-3 text-left text-sm transition active:scale-[0.99] ${
                           soldOut
                             ? 'border-slate-200 bg-slate-50/80'
-                            : 'border-slate-200 bg-white hover:border-brand-300 hover:shadow-lifted'
+                            : 'border-slate-200 bg-white hover:border-ember-500 hover:bg-ember-50 hover:shadow-lifted'
                         }`}
                         onClick={() =>
                           hasOptions
@@ -575,7 +575,7 @@ export function POSPage() {
         <Card className={cartOpen ? 'rounded-none border-0 shadow-none' : ''}>
           <div className="mb-3 flex items-center justify-between">
             <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-800">
-              <ShoppingCart className="h-4 w-4 text-brand-600" />
+              <ShoppingCart className="h-4 w-4 text-ember-600" />
               Current order
             </h2>
             <div className="flex items-center gap-2">
@@ -732,7 +732,7 @@ export function POSPage() {
                     <span className="font-medium text-slate-700">${(totals.service / 100).toFixed(2)}</span>
                   </div>
                 )}
-                <div className="flex items-center justify-between border-t border-dashed border-slate-200 pt-2.5 text-base font-bold text-slate-900">
+                <div className="flex items-center justify-between border-t border-dashed border-slate-200 pt-2.5 text-base font-bold text-brand-600">
                   <span>Total</span>
                   <span className="tracking-tight">${(totals.total / 100).toFixed(2)}</span>
                 </div>
@@ -771,7 +771,7 @@ export function POSPage() {
             </span>
             <span className="text-xs text-slate-500">View current order</span>
           </span>
-          <span className="text-base font-bold text-slate-900">
+          <span className="text-base font-bold text-brand-600">
             ${(totals.total / 100).toFixed(2)}
           </span>
         </button>
